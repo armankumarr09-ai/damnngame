@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sandra's Cute Chaos ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+  color:white;
+  overflow:hidden;
+}
+
+.container {
+  background: rgba(255,255,255,0.2);
+  padding:40px;
+  border-radius:25px;
+  backdrop-filter: blur(15px);
+  width:90%;
+  max-width:600px;
+}
+
+button {
+  padding:10px 20px;
+  margin:10px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:16px;
+  background:#ff4d6d;
+  color:white;
+  transition:0.3s;
+}
+
+button:hover {
+  transform:scale(1.1);
+}
+
+.hidden { display:none; }
+
+#score {
+  margin-top:20px;
+  font-size:18px;
+}
+
+hr {
+  border-color:white;
+  opacity:0.4;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Welcome Sandra 😌💖</h1>
+<p>Let’s test how well you know our cute chaos bond 😏</p>
+<button onclick="startGame()">Start the Madness 💕</button>
+
+<div id="game" class="hidden">
+
+  <div id="round1">
+    <h2>Round 1 😂</h2>
+    <p>Who falls asleep first during late night talks?</p>
+    <button onclick="wrong()">You 😴</button>
+    <button onclick="correct()">Me pretending not to 😏</button>
+  </div>
+
+  <div id="round2" class="hidden">
+    <h2>Round 2 😜</h2>
+    <p>Who is more dramatic?</p>
+    <button onclick="correct()">You (but cute dramatic) 💅</button>
+    <button onclick="wrong()">Me (I’m innocent 😇)</button>
+  </div>
+
+  <div id="round3" class="hidden">
+    <h2>Final Round 😏</h2>
+    <p>What are we?</p>
+    <button onclick="correct()">A dangerous level of cute ❤️</button>
+    <button onclick="wrong()">Just normal people 😂</button>
+  </div>
+
+  <div id="final" class="hidden">
+    <h1>😂 Game Completed 😂</h1>
+    <p>
+      Congratulations Sandra…  
+      You officially unlocked:
+    </p>
+
+    <h2>“Certified sweetest rasgulla Award” 🏆💖</h2>
+
+    <p>
+      Reward:  
+      Unlimited hugs 🤗  
+      Unlimited teasing 😏  
+      Unlimited love ❤️
+    </p>
+
+    <h3>Accept your reward?</h3>
+
+    <button onclick="accept()">Accept 😌</button>
+    <button onclick="moveNo(this)">No 🙈</button>
+
+    <div id="rewardMessage" class="hidden">
+      <h2>Too late. You’re stuck with me 💕😂</h2>
+    </div>
+
+    <hr>
+
+    <h3>Feeling cute? Generate a compliment 😏💖</h3>
+    <button onclick="generateCompliment()">Give Me Compliment 💌</button>
+
+    <p id="complimentText" style="margin-top:15px; font-size:18px;"></p>
+
+  </div>
+
+  <div id="score">Cute Points: 0 😏</div>
+
+</div>
+
+</div>
+
+<script>
+
+let score = 0;
+let currentRound = 1;
+
+function startGame(){
+  document.querySelector("button").style.display="none";
+  document.getElementById("game").classList.remove("hidden");
+}
+
+function correct(){
+  score += 10;
+  updateScore();
+  nextRound();
+}
+
+function wrong(){
+  alert("Hehehe wrong answer baby 😌 Try again.");
+}
+
+function updateScore(){
+  document.getElementById("score").innerText =
+  "Cute Points: " + score + " 😏";
+}
+
+function nextRound(){
+  document.getElementById("round"+currentRound).classList.add("hidden");
+  currentRound++;
+
+  if(currentRound <=3){
+    document.getElementById("round"+currentRound).classList.remove("hidden");
+  } else {
+    document.getElementById("final").classList.remove("hidden");
+  }
+}
+
+function accept(){
+  document.getElementById("rewardMessage").classList.remove("hidden");
+}
+
+function moveNo(button){
+  button.style.position="absolute";
+  button.style.top=Math.random()*80+"%";
+  button.style.left=Math.random()*80+"%";
+}
+
+const compliments = [
+  "Are you even real? Or did I accidentally unlock a goddess level character? 😳✨",
+  "Your smile should be illegal… it causes heart theft. Mine specifically. 💘",
+  "If beauty had a face… it would probably be asking you for tips 😌",
+  "I hope you know mirrors get nervous when you walk past them 😏",
+  "Scientists still can’t explain how someone can be this beautiful and this cute at the same time.",
+  "Honestly… I need sunglasses. Your beauty is too bright. 😎✨",
+  "If being beautiful was a competition… they’d cancel it because you’d win every time.",
+  "Warning: Looking at Sandra for too long may cause permanent love damage ❤️",
+  "You don’t glow up. You glow naturally. 🌟",
+  "Are you trying to distract me with that beauty or is it just your default setting? 😌"
+];
+
+function generateCompliment() {
+  const randomIndex = Math.floor(Math.random() * compliments.length);
+  document.getElementById("complimentText").innerText = compliments[randomIndex];
+}
+
+</script>
+
+</body>
+</html>
